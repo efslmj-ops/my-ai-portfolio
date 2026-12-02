@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>年齡增長，青春不老！｜AI LINE 貼圖創作心得</title>
+<meta name="description" content="AI LINE 貼圖創作心得，含靜態貼圖與動態貼圖作品。">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@600;900&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF7E8; --paper:#FFFDF6; --ink:#3B2A20; --soft:#6B5445; --line:#E6D3B3;
+  --accent:#E8833A; --accent-ink:#3B2A20; --link:#B24E0F;
+  --coral:#FF7A7A; --sky:#EAF4FF; --tape:#FFD966; --grid:rgba(59,42,32,.07);
+  --serif:"Noto Serif TC","Songti TC","PMingLiU","Source Han Serif TC",serif;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",sans-serif;
+  --hand:"Ma Shan Zheng","Kaiti TC","DFKai-SB","KaiTi",cursive;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#2B1F18; --paper:#382A21; --ink:#FFF1DC; --soft:#D9C3A8; --line:#5A4535;
+    --accent:#F29A55; --accent-ink:#2B1F18; --link:#FFB77D; --sky:#2F3B4A; --grid:rgba(255,241,220,.07);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;padding-bottom:110px;font:400 1.25rem/1.95 var(--sans);color:var(--ink);background-color:var(--bg);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+h1,h2,h3{font-family:var(--serif);line-height:1.35;margin:0}
+h2{font-size:clamp(1.9rem,6vw,2.6rem);font-weight:900;margin-bottom:.6em}
+h3{font-size:1.5rem;font-weight:600}
+p{margin:0 0 1.1em;max-width:34em}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--link)}
+:focus-visible{outline:4px solid var(--coral);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;min-width:56px;padding:0 1.3em;border:2px solid var(--ink);border-radius:14px;
+  background:var(--accent);color:var(--accent-ink);font:700 1.15rem var(--sans);text-decoration:none;cursor:pointer}
+.btn.ghost{background:var(--paper);color:var(--ink)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+main{max-width:880px;margin:0 auto;padding:0 20px}
+section{padding:56px 0 24px}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:28px 22px;box-shadow:0 2px 0 var(--line)}
+.tag{font:400 1.5rem var(--hand);color:var(--link);margin:0 0 .3em}
+/* cover */
+#top{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding-top:40px}
+#top h1{font-size:clamp(2.6rem,11vw,5rem);font-weight:900;letter-spacing:.02em}
+#top .sub{font:400 1.6rem var(--hand);color:var(--link);margin:.6em 0 1em}
+#top .stk{width:min(300px,70%);margin:8px 0 28px 4px}
+.row{display:flex;flex-wrap:wrap;gap:14px}
+/* sticker with tape */
+.stk{position:relative;display:block;padding:0;border:0;background:none;transform:rotate(var(--r,-2deg))}
+.stk::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:22px;margin-left:-35px;background:var(--tape);opacity:.85;transform:rotate(-4deg);z-index:1}
+.inline-stk{width:200px;margin:6px 0 22px 8px}
+/* notes */
+.note{background:var(--tape);color:#3B2A20;font:400 1.7rem/1.6 var(--hand);padding:22px 22px 22px 26px;margin:28px 0;max-width:30em;transform:rotate(-1deg);box-shadow:3px 4px 0 rgba(59,42,32,.18)}
+.note.r{transform:rotate(1deg);margin-left:auto}
+.spirit{margin-top:32px;border-left:6px solid var(--coral);padding-left:18px;font:600 1.4rem/1.8 var(--serif)}
+.spirit p{margin:0}
+/* wall */
+.filters{margin:18px 0 26px}
+.wall{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 16px;list-style:none;margin:0;padding:0}
+@media(min-width:700px){.wall{grid-template-columns:repeat(4,1fr)}}
+.wall li{--r:-2deg}.wall li:nth-child(3n+2){--r:1.5deg}.wall li:nth-child(3n){--r:-1deg}
+.wall .stk{width:100%;cursor:zoom-in}
+.wall.big{grid-template-columns:repeat(2,1fr)}
+@media(min-width:700px){.wall.big{grid-template-columns:repeat(2,1fr)}}
+.wide{grid-column:1/-1}
+.sub-h{margin-top:48px}
+/* moving */
+.anims{display:grid;gap:34px;grid-template-columns:1fr}
+@media(min-width:700px){.anims{grid-template-columns:repeat(2,1fr)}}
+.anim figure{margin:0}
+.sprite{width:100%;border-radius:18px;border:3px solid var(--ink);background-color:#0aa30a;background-repeat:no-repeat;cursor:pointer}
+.anim figcaption{margin:10px 0}
+.anim .btn{width:100%}
+/* carousel */
+.car{position:relative;text-align:center}
+.car-stage{background:var(--sky);border-radius:10px;padding:20px 8px;border:1px solid var(--line);touch-action:pan-y}
+.car-stage img{margin:0 auto;max-height:340px;width:auto}
+.car-bar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:16px}
+.car-bar .btn{flex:0 0 auto;min-width:120px}
+.car-count{font-weight:700}
+/* nav */
+.dock{position:fixed;right:14px;bottom:14px;display:flex;gap:10px;z-index:20}
+.dock .btn{box-shadow:0 3px 0 rgba(0,0,0,.25)}
+dialog{border:3px solid var(--ink);border-radius:16px;background:var(--paper);color:var(--ink);padding:22px;max-width:min(94vw,640px);width:100%}
+dialog::backdrop{background:rgba(30,20,12,.7)}
+#toc ul{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px}
+#toc a{display:flex;align-items:center;min-height:56px;padding:0 16px;border:2px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);font-weight:700}
+#toc a:hover{border-color:var(--accent)}
+#lb{text-align:center}
+#lb img{margin:0 auto 12px;max-height:55vh;width:auto;max-width:100%}
+#lb .car-bar{margin-top:12px}
+footer{text-align:center;padding:40px 0 20px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:no-preference){#top h1{animation:rise .9s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(14px)}}}
+</style>
+</head>
+<body>
+<main>
+  <section id="top" aria-labelledby="t1">
+    <h1 id="t1">年齡增長，青春不老！</h1>
+    <p class="sub">AI LINE 貼圖創作心得</p>
+    <div class="stk" id="coverStk" style="--r:-3deg"></div>
+    <div class="row">
+      <a class="btn" href="#story">開始閱讀</a>
+      <a class="btn ghost" href="#wall">看貼圖</a>
+    </div>
+  </section>
+
+  <section id="story" aria-labelledby="t2">
+    <h2 id="t2">創作故事</h2>
+    <div class="sheet" id="storyBody"></div>
+  </section>
+
+  <section id="wall" aria-labelledby="t3">
+    <h2 id="t3">貼圖牆</h2>
+    <p>點一下貼圖可以放大，左右滑動可以切換。</p>
+    <div class="filters row" id="filters" role="group" aria-label="貼圖分組"></div>
+    <ul class="wall" id="wallList"></ul>
+    <h3 class="sub-h" id="t3b">還有這一組：嚇一跳</h3>
+    <ul class="wall" id="scareList" aria-labelledby="t3b" style="margin-top:22px"></ul>
+  </section>
+
+  <section id="moving" aria-labelledby="t4">
+    <h2 id="t4">動起來</h2>
+    <p>點一下開始播放，再點一下暫停。這些是綠幕底的動態素材。</p>
+    <div class="anims" id="anims"></div>
+  </section>
+
+  <section id="proud" aria-labelledby="t5">
+    <h2 id="t5">得意的一張</h2>
+    <p>這 5 張感恩貼圖，是得意的一張。</p>
+    <div class="car" id="car" role="region" aria-roledescription="輪播" aria-label="感恩貼圖" tabindex="0">
+      <div class="car-stage"><img id="carImg" alt="" width="299" height="238"></div>
+      <p class="car-bar" style="max-width:none"><button class="btn ghost" id="carPrev" type="button">上一張</button>
+        <span class="car-count" id="carCount" aria-live="polite"></span>
+        <button class="btn ghost" id="carNext" type="button">下一張</button></p>
+    </div>
+  </section>
+
+  <section id="journey" aria-labelledby="t6">
+    <h2 id="t6">學習路上</h2>
+    <div class="sheet" id="journeyBody"></div>
+  </section>
+
+  <section id="harvest" aria-labelledby="t7">
+    <h2 id="t7">收穫與未來</h2>
+    <div class="sheet" id="harvestBody"></div>
+  </section>
+
+  <footer><a class="btn ghost" href="#top">回到最上面</a></footer>
+</main>
+
+<nav class="dock" aria-label="快速導覽">
+  <button class="btn" id="tocOpen" type="button" aria-haspopup="dialog">目錄</button>
+  <a class="btn ghost" href="#top">回首頁</a>
+</nav>
+
+<dialog id="toc" aria-labelledby="tocT">
+  <h3 id="tocT" style="margin-bottom:14px">目錄</h3>
+  <ul id="tocList"></ul>
+  <button class="btn" id="tocClose" type="button" style="width:100%">關閉</button>
+</dialog>
+
+<dialog id="lb" aria-label="貼圖放大">
+  <img id="lbImg" alt="">
+  <p id="lbCap" style="margin:0 auto;font-weight:700"></p>
+  <p id="lbCount" style="margin:0 auto" aria-live="polite"></p>
+  <div class="car-bar">
+    <button class="btn ghost" id="lbPrev" type="button">上一張</button>
+    <button class="btn" id="lbClose" type="button">關閉</button>
+    <button class="btn ghost" id="lbNext" type="button">下一張</button>
+  </div>
+</dialog>
+
+<script>
+/* ===== 資料（新增作品只要改這裡）===== */
+const u = f => 'assets/' + encodeURI(f);
+const $ = id => document.getElementById(id);
+
+const CHAPTERS = [
+  ['top','封面'],['story','創作故事'],['wall','貼圖牆'],['moving','動態貼圖'],
+  ['proud','得意的一張'],['journey','學習路上'],['harvest','收穫與未來']
+];
+
+// 心得原文（字句不更動）
+const TEXT = {
+  title: 'AI 點亮青春，創作讓我再年輕一次！',
+  story: [
+    '這次參與 AI LINE 貼圖創作，對我而言，不只是學習一項新的科技技能，更是一趟重新找回青春、活力與熱情學習的旅程。',
+    '最初，我希望透過 AI 設計一組專屬於自己的 LINE 貼圖，讓自己與朋友之間的互動更加溫馨、有趣。因此，我以自己在慈大 30+ 大學快樂學習的形象作為貼圖主角，將學習生活中的表情、動作與情境融入創作，希望展現快樂學習的精神，也期待透過貼圖接引更多好朋友，一起加入快樂學習的行列。',
+    '從最初的照片取材、AI 圖片生成，到靜態貼圖、動態貼圖及全螢幕特效貼圖，再經過去背、分割、整理及打包上架，整個創作過程讓我充滿新鮮感與成就感。尤其是動態全螢幕貼圖，終於實現了當初的創作想像，也讓我深刻感受到 AI 科技帶來的無限可能。'
+  ],
+  journey: ['當然，學習過程並非一路順利。面對陌生的工具與操作，曾經有許多不熟悉的地方，但在老師詳細的解說、助教耐心的協助，以及同學彼此鼓勵與互助下，我逐步突破困難，完成原本以為不容易達成的作品。這讓我體會到：「用心就是專業，專心學習、互相協助，鍥而不捨，終能抵於成功。」'],
+  journeyNote: '用心就是專業，專心學習、互相協助，鍥而不捨，終能抵於成功。',
+  harvest: [
+    '作品完成後，將自己設計的貼圖分享給朋友，也讓彼此的互動增加了許多。原本只是想創作一組貼圖，沒想到還能成為傳遞歡樂、增進情感的媒介。這讓我感受到，科技不只是工具，更能成為連結人與人之間情感的橋梁。',
+    '回顧這次創作，我最大的收穫不只是學會運用 AI，更重要的是重新找回學習的自信與創作的樂趣。年齡或許會增長，但只要保持一顆願意學習、勇於嘗試的心，生命就能不斷展現新的可能。',
+    '現在，我終於可以自信地說：「我又年輕了一次！」',
+    '未來，我也希望繼續運用 AI 科技，讓學習更有趣、創作更多元，並將這份快樂分享給更多朋友，讓大家一起活到老、學到老，快樂學習，精彩人生！'
+  ],
+  harvestNote: '現在，我終於可以自信地說：「我又年輕了一次！」',
+  spiritTitle: '我的創作核心精神',
+  spirit: ['年齡增長，青春不老！','AI 開啟新視野，學習創造新人生。','用心學習・勇於創作・分享快樂・傳遞溫暖']
+};
+
+// 貼圖
+const ser = (p, g, cap, special = {}) => [1,2,3,4,5].map(i => ({g, f:`${p}-${i}.png`, c: special[i] || cap}));
+const BASIC = [
+  ['愛你','愛你：雙手比愛心'],['加油','加油：握拳，胸前燃起火焰'],['恭喜','恭喜：手拿彩帶筒'],
+  ['謝謝','謝謝：合十鞠躬'],['平安','平安：雙手捧著紅愛心'],['哈囉','哈囉：雙手揮動，旁邊有 Hi! 對話框']
+].map(([n,c]) => ({g:'基本款', f:n+'.png', c}));
+const STICKERS = [
+  ...BASIC,
+  ...ser('1','打招呼','打招呼：揮手',{3:'打招呼：揮手，帶「やあ!」'}),
+  ...ser('2','OK','OK：比 OK 手勢',{3:'OK：比 OK 手勢，帶「OK!」'}),
+  ...ser('3','感恩','感恩：合十',{3:'感恩：鞠躬合十，帶「ありがとう」'}),
+  ...ser('4','驚嚇','驚嚇：慌張流汗',{3:'驚嚇：慌張流汗，帶「びっくり!」'}),
+  {g:'祝福集', f:'長輩歡樂祝福貼圖集.png', c:'長輩歡樂祝福貼圖集：愛你、恭喜、謝謝、加油、讚、哈囉、好、平安'}
+];
+const GROUPS = ['全部','基本款','打招呼','OK','感恩','驚嚇','祝福集'];
+const capOf = f => (STICKERS.find(s => s.f === f) || {}).c || '';
+
+// 動態貼圖（拼圖切格：cols 欄 × rows 列，共 n 格）
+const FPS = 8;
+const S15 = {cols:5, rows:3, n:15, ar:(1553/5)/(672/3)};
+const ANIMS = [
+  {f:'加油.jpg', c:'加油：握拳，火焰燃起', ...S15},
+  {f:'平安.jpg', c:'平安：捧著紅愛心，彩色對話泡泡與花朵圍繞', ...S15},
+  {f:'好.jpg', c:'好：比著「好」字，泡泡圍繞', ...S15},
+  {f:'哈囉.jpg', c:'哈囉：雙手揮動，愛心與星星泡泡', ...S15},
+  {f:'恭喜.jpg', c:'恭喜：手拿彩帶筒，彩帶紛飛', ...S15},
+  {f:'愛你.jpg', c:'愛你：比愛心，愛心滿天', ...S15},
+  {f:'謝謝.jpg', c:'謝謝：合十鞠躬，櫻花飄落', ...S15},
+  {f:'讚啦.jpg', c:'讚啦：比讚，金色星光迸發', ...S15},
+  {f:'綠幕愛心雨動畫拼圖.png', c:'愛心雨：比愛心，愛心飄落', cols:4, rows:3, n:12, ar:1}
+];
+
+const PROUD = ['3-1.png','3-2.png','3-3.png','3-4.png','3-5.png'];
+
+/* ===== 畫面 ===== */
+const stkImg = (s, extra='') => `<img src="${u(s.f)}" alt="${s.c}" decoding="async" ${extra}>`;
+const para = a => a.map(t => `<p>${t}</p>`).join('');
+const inlineStk = (f, r) => `<div class="stk inline-stk" style="--r:${r}deg"><img src="${u(f)}" alt="${capOf(f)}"></div>`;
+
+$('coverStk').innerHTML = `<img src="${u('哈囉.png')}" alt="${capOf('哈囉.png')}">`;
+$('storyBody').innerHTML = `<p class="tag" style="font-family:var(--serif);font-weight:600;font-size:1.5rem;color:var(--ink)">${TEXT.title}</p>` + para(TEXT.story) + inlineStk('2-1.png', 3);
+$('journeyBody').innerHTML = para(TEXT.journey) + `<div class="note">${TEXT.journeyNote}</div>` + inlineStk('加油.png', -2);
+$('harvestBody').innerHTML = para(TEXT.harvest) + `<div class="note r">${TEXT.harvestNote}</div>` +
+  inlineStk('愛你.png', 2) +
+  `<div class="spirit"><h3 style="margin-bottom:.4em">${TEXT.spiritTitle}</h3>${TEXT.spirit.map(t => `<p>${t}</p>`).join('')}</div>`;
+
+$('tocList').innerHTML = CHAPTERS.map(([id,n]) => `<li><a href="#${id}">${n}</a></li>`).join('');
+
+/* 貼圖牆 */
+let group = '全部';
+$('filters').innerHTML = GROUPS.map(g => `<button class="btn ghost" type="button" data-g="${g}" aria-pressed="${g===group}">${g}</button>`).join('');
+function listFor(g){ return STICKERS.filter(s => g === '全部' || s.g === g); }
+function drawWall(){
+  const items = listFor(group);
+  $('wallList').innerHTML = items.map((s,i) => `<li class="${s.g==='祝福集'?'wide':''}"><button class="stk" type="button" data-i="${i}" aria-label="放大看：${s.c}">${stkImg(s,'loading="lazy"')}</button></li>`).join('');
+  $('wallList').onclick = e => { const b = e.target.closest('button[data-i]'); if(b) openLB(items, +b.dataset.i); };
+}
+$('filters').onclick = e => {
+  const b = e.target.closest('button[data-g]'); if(!b) return;
+  group = b.dataset.g;
+  document.querySelectorAll('#filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  drawWall();
+};
+drawWall();
+const scare = STICKERS.filter(s => s.g === '驚嚇');
+$('scareList').innerHTML = scare.map((s,i) => `<li><button class="stk" type="button" data-i="${i}" aria-label="放大看：${s.c}">${stkImg(s,'loading="lazy"')}</button></li>`).join('');
+$('scareList').onclick = e => { const b = e.target.closest('button[data-i]'); if(b) openLB(scare, +b.dataset.i); };
+
+/* 燈箱 */
+let lbList = [], lbI = 0;
+const lb = $('lb');
+function showLB(){
+  const s = lbList[lbI];
+  $('lbImg').src = u(s.f); $('lbImg').alt = s.c; $('lbCap').textContent = s.c;
+  $('lbCount').textContent = `第 ${lbI+1} 張，共 ${lbList.length} 張`;
+}
+function openLB(list, i){ lbList = list; lbI = i; showLB(); lb.showModal(); }
+function stepLB(d){ lbI = (lbI + d + lbList.length) % lbList.length; showLB(); }
+$('lbPrev').onclick = () => stepLB(-1);
+$('lbNext').onclick = () => stepLB(1);
+$('lbClose').onclick = () => lb.close();
+lb.addEventListener('keydown', e => { if(e.key==='ArrowLeft') stepLB(-1); if(e.key==='ArrowRight') stepLB(1); });
+lb.addEventListener('click', e => { if(e.target === lb) lb.close(); });
+function swipe(el, fn){
+  let x0 = null;
+  el.addEventListener('touchstart', e => { x0 = e.changedTouches[0].clientX; }, {passive:true});
+  el.addEventListener('touchend', e => { if(x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if(Math.abs(dx) > 50) fn(dx < 0 ? 1 : -1); });
+}
+swipe(lb, stepLB);
+
+/* 目錄 */
+const toc = $('toc');
+$('tocOpen').onclick = () => toc.showModal();
+$('tocClose').onclick = () => toc.close();
+toc.addEventListener('click', e => { if(e.target === toc || e.target.closest('a')) toc.close(); });
+
+/* 動態貼圖 */
+$('anims').innerHTML = ANIMS.map((a,k) => `<div class="anim"><figure>
+  <div class="sprite" data-k="${k}" role="img" aria-label="${a.c}" style="aspect-ratio:${a.ar};background-image:url('${u(a.f)}');background-size:${a.cols*100}% ${a.rows*100}%"></div>
+  <figcaption>${a.c}</figcaption></figure>
+  <button class="btn" type="button" data-k="${k}">播放</button></div>`).join('');
+const frame = ANIMS.map(() => 0);
+let cur = -1, timer = null;
+function draw(k){
+  const a = ANIMS[k], i = frame[k], c = i % a.cols, r = Math.floor(i / a.cols);
+  document.querySelector(`.sprite[data-k="${k}"]`).style.backgroundPosition = `${c/(a.cols-1)*100}% ${r/(a.rows-1)*100}%`;
+}
+function stopAnim(){
+  clearInterval(timer); timer = null;
+  document.querySelectorAll('.anim .btn').forEach(b => b.textContent = '播放');
+  cur = -1;
+}
+function toggleAnim(k){
+  if(cur === k){ stopAnim(); return; }
+  stopAnim(); cur = k;
+  document.querySelector(`.anim .btn[data-k="${k}"]`).textContent = '暫停';
+  timer = setInterval(() => { frame[k] = (frame[k] + 1) % ANIMS[k].n; draw(k); }, 1000 / FPS);
+}
+ANIMS.forEach((_,k) => draw(k));
+$('anims').onclick = e => { const t = e.target.closest('[data-k]'); if(t) toggleAnim(+t.dataset.k); };
+
+/* 輪播：得意的一張 */
+let ci = 0;
+function showCar(){
+  $('carImg').src = u(PROUD[ci]); $('carImg').alt = capOf(PROUD[ci]);
+  $('carCount').textContent = `第 ${ci+1} 張，共 ${PROUD.length} 張`;
+}
+function stepCar(d){ ci = (ci + d + PROUD.length) % PROUD.length; showCar(); }
+$('carPrev').onclick = () => stepCar(-1);
+$('carNext').onclick = () => stepCar(1);
+$('car').addEventListener('keydown', e => { if(e.key==='ArrowLeft') stepCar(-1); if(e.key==='ArrowRight') stepCar(1); });
+swipe($('car'), stepCar);
+showCar();
+</script>
+</body>
+</html>
